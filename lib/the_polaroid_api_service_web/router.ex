@@ -16,16 +16,42 @@ defmodule ThePolaroidApiServiceWeb.Router do
 
   scope "/", ThePolaroidApiServiceWeb do
     pipe_through :browser
-
     get "/", PageController, :show
-    get "/cameras", CameraController, :index
-    get "/cameras/:id", CameraController, :show
   end
 
-  # Other scopes may use custom stacks.
-  # scope "/api", ThePolaroidApiServiceWeb do
-  #   pipe_through :api
-  # end
+  scope "/api", ThePolaroidApiServiceWeb do
+    pipe_through :api
+
+    resources("/cameras", CameraController,
+      only: [:show, :index],
+      param: "camera_id"
+    )
+
+    resources("/film", FilmController,
+      only: [:show, :index],
+      param: "film_id"
+    )
+
+    resources("/features", FeatureController,
+      only: [:show, :index],
+      param: "feature_id"
+    )
+
+    resources("/series", SeriesController,
+      only: [:show, :index],
+      param: "series_id"
+    )
+
+    resources("/style", StyleController,
+      only: [:show, :index],
+      param: "style_id"
+    )
+
+    resources("/type", TypeController,
+      only: [:show, :index],
+      param: "type_id"
+    )
+  end
 
   # Enables LiveDashboard only for development
   #

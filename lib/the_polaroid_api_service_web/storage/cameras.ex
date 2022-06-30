@@ -13,6 +13,6 @@ defmodule ThePolaroidApiServiceWeb.Storage.Cameras do
         where: c.id == ^camera_id,
         select: c
 
-    camera = Repo.one(query)
+    Repo.one(query)
   end
 end

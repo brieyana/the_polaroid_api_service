@@ -1,16 +1,11 @@
-defmodule Ecto.Series do
-  import Ecto.Changeset
+alias ThePolaroidApiServiceWeb, as: ServiceWeb
+
+defmodule ServiceWeb.Series do
   use Ecto.Schema
 
   schema "series" do
     field :name, :string
-    belongs_to :type, ThePolaroidApiService.Type
-    has_many :cameras, ThePolaroidApiService.Camera
-  end
-
-  def changeset(struct, params \\ %{}) do
-    struct
-    |> cast(params, [:name])
-    |> validate_required([:name])
+    belongs_to :type, ServiceWeb.Type
+    has_many :cameras, ServiceWeb.Camera
   end
 end

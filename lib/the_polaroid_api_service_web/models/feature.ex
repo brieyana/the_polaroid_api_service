@@ -1,15 +1,10 @@
-defmodule ThePolaroidApiService.Feature do
-  import Ecto.Changeset
+alias ThePolaroidApiServiceWeb, as: ServiceWeb
+
+defmodule ServiceWeb.Feature do
   use Ecto.Schema
 
   schema "features" do
     field :name, :string
-    many_to_many :cameras, ThePolaroidApiService.Camera, join_through: "cameras_features"
-  end
-
-  def changeset(struct, params \\ %{}) do
-    struct
-    |> cast(params, [:name])
-    |> validate_required([:name])
+    many_to_many :cameras, ServiceWeb.Camera, join_through: "cameras_features"
   end
 end

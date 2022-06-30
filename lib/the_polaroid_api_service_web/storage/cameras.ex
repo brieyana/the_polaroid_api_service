@@ -1,6 +1,6 @@
 defmodule ThePolaroidApiServiceWeb.Storage.Cameras do
   alias ThePolaroidApiService.Repo
-  alias ThePolaroidApiService.Camera
+  alias ThePolaroidApiServiceWeb.Camera
   import Ecto.Query, only: [from: 2]
 
   def get_all_cameras do
@@ -9,7 +9,7 @@ defmodule ThePolaroidApiServiceWeb.Storage.Cameras do
 
   def get_camera_by_id(camera_id) do
     query =
-      from c in ThePolaroidApiService.Camera,
+      from c in Camera,
         where: c.id == ^camera_id,
         select: c
 

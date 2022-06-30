@@ -24,6 +24,7 @@ defmodule ThePolaroidApiServiceWeb do
       import Plug.Conn
       import ThePolaroidApiServiceWeb.Gettext
       alias ThePolaroidApiServiceWeb.Router.Helpers, as: Routes
+      alias ThePolaroidApiServiceWeb.Storage
     end
   end
 

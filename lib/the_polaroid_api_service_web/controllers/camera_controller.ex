@@ -1,6 +1,6 @@
 defmodule ThePolaroidApiServiceWeb.CameraController do
   use ThePolaroidApiServiceWeb, :controller
-  alias ThePolaroidApiServiceWeb.Storage.Cameras
+  alias Storage.Cameras
 
   def index(conn, _params) do
     cameras = Cameras.get_all_cameras()

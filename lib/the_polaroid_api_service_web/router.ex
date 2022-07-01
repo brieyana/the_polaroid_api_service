@@ -27,6 +27,8 @@ defmodule ThePolaroidApiServiceWeb.Router do
       param: "camera_id"
     )
 
+    get("/cameras/feature/:feature_name", CameraController, :get_cameras_by_feature)
+
     resources("/film", FilmController,
       only: [:show, :index],
       param: "film_id"

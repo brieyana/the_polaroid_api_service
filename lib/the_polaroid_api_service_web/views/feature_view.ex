@@ -4,15 +4,16 @@ defmodule ThePolaroidApiServiceWeb.FeatureView do
 
   def render("feature.json", %{feature: feature}) do
     %{
+      id: feature.id,
       name: feature.name
     }
   end
 
-  def render("index.json", %{features: feature}) do
-    render_many("feature.json", FeatureView, feature)
+  def render("index.json", %{features: features}) do
+    render_many(features, FeatureView, "feature.json")
   end
 
   def render("show.json", %{feature: feature}) do
-    render_one("film.json", FeatureView, feature)
+    render_one(feature, FeatureView, "feature.json")
   end
 end

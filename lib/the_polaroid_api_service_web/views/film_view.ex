@@ -4,6 +4,7 @@ defmodule ThePolaroidApiServiceWeb.FilmView do
 
   def render("film.json", %{film: film}) do
     %{
+      id: film.id,
       type: film.type,
       photos_per_pack: film.photos_per_pack,
       price: film.price,
@@ -16,7 +17,10 @@ defmodule ThePolaroidApiServiceWeb.FilmView do
   end
 
   def render("index.json", %{film: film}) do
-    render_many("film.json", FilmView, film)
+    case length(film) do
+      0 -> []
+      _ -> render_many("film.json", FilmView, film)
+    end
   end
 
   def render("show.json", %{film: film}) do

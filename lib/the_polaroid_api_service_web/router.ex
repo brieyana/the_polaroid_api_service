@@ -1,5 +1,7 @@
 defmodule ThePolaroidApiServiceWeb.Router do
   use ThePolaroidApiServiceWeb, :router
+  require Logger
+  use Plug.ErrorHandler
 
   pipeline :browser do
     plug :accepts, ["html"]
@@ -16,7 +18,7 @@ defmodule ThePolaroidApiServiceWeb.Router do
 
   scope "/", ThePolaroidApiServiceWeb do
     pipe_through :browser
-    get "/", PageController, :show
+    get "/", CameraController, :get_random_camera
   end
 
   scope "/api", ThePolaroidApiServiceWeb do
@@ -53,6 +55,11 @@ defmodule ThePolaroidApiServiceWeb.Router do
       only: [:show, :index],
       param: "type_id"
     )
+  end
+
+  def handle_errors(conn, %{kind: _kind, reason: _reason, stack: _stack} = error) do
+    Logger.error("Unhandled error: #{inspect(error)}")
+    send_resp(conn, conn.status, "Something went wrong")
   end
 
   # Enables LiveDashboard only for development

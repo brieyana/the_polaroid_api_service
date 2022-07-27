@@ -22,4 +22,14 @@ defmodule ThePolaroidApiServiceWeb.CameraController do
 
     render(conn, "show.json", camera: camera)
   end
+
+  def get_random_camera(conn, %{}) do
+    max = length(Cameras.get_cameras())
+
+    camera =
+      Enum.random(1..max)
+      |> Cameras.get_camera_by_id()
+
+    render(conn, "show.json", camera: camera)
+  end
 end
